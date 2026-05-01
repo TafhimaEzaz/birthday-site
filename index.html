@@ -1,81 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Happy Birthday 🎉</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #ff9a9e, #fad0c4);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
 
-        h1 {
-            color: white;
-            font-size: 50px;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
 
-        /* Popup Style */
-        .popup {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+/* Main text */
+h1 {
+    color: white;
+    font-size: 50px;
+    text-align: center;
+}
 
-        .popup-content {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            animation: scaleUp 0.5s ease;
-        }
+/* Popup */
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .popup-content h2 {
-            color: #ff4081;
-        }
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    animation: pop 0.6s ease;
+}
 
-        .close-btn {
-            margin-top: 15px;
-            padding: 10px 20px;
-            border: none;
-            background: #ff4081;
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-        }
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
 
-        @keyframes scaleUp {
-            from { transform: scale(0); }
-            to { transform: scale(1); }
-        }
-    </style>
+/* Cake emoji animation */
+.cake {
+    font-size: 60px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4081;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
 </head>
+
 <body>
 
-<h1>🎂 Welcome 🎉</h1>
+<h1>🎉 Welcome 🎉</h1>
 
 <div class="popup" id="popup">
     <div class="popup-content">
-        <h2>🎉 Happy Birthday! 🎂</h2>
-        <p>Wishing you lots of happiness and success ❤️</p>
-        <button class="close-btn" onclick="closePopup()">Close</button>
+        <div class="cake">🎂</div>
+        
+        <!-- CHANGE NAME HERE -->
+        <h2>Happy Birthday, <span id="name">NABILA</span> 🎉</h2>
+        
+        <p>Wishing you happiness, success & lots of love ❤️</p>
+
+        <button onclick="closePopup()">Start Celebration 🎵</button>
     </div>
 </div>
 
+<!-- Birthday Music -->
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3"></audio>
+
 <script>
-    function closePopup() {
-        document.getElementById("popup").style.display = "none";
-    }
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+    
+    // Play music after click
+    document.getElementById("music").play();
+}
 </script>
 
 </body>
