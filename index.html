@@ -47,7 +47,7 @@ h1 {
     to { transform: scale(1); }
 }
 
-/* Cake emoji animation */
+/* Cake animation */
 .cake {
     font-size: 80px;
     animation: bounce 1s infinite;
@@ -78,8 +78,7 @@ button {
     <div class="popup-content">
         <div class="cake">🎂</div>
         
-        <!-- CHANGE NAME HERE -->
-        <h2>Happy Birthday, <span id="name">NABILA</span> 🎉</h2>
+        <h2>Happy Birthday, <span>NABILA</span> 🎉</h2>
         
         <p>Wishing you happiness, success & lots of love ❤️</p>
 
@@ -87,15 +86,24 @@ button {
     </div>
 </div>
 
-<!-- Birthday Music -->
-<audio id="music" src="https://pixabay.com/music/search/birthday/"></audio>
+<!-- Piano Birthday Music -->
+<audio id="music" preload="auto" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b6b1c.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 function closePopup() {
     document.getElementById("popup").style.display = "none";
-    
-    // Play music after click
-    document.getElementById("music").play();
+
+    let music = document.getElementById("music");
+
+    music.play().catch(() => {
+        // fallback if autoplay blocked
+        document.body.addEventListener("click", function playOnce() {
+            music.play();
+            document.body.removeEventListener("click", playOnce);
+        });
+    });
 }
 </script>
 
