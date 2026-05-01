@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday 🎉</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 50px;
+        }
+
+        /* Popup Style */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            animation: scaleUp 0.5s ease;
+        }
+
+        .popup-content h2 {
+            color: #ff4081;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #ff4081;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎂 Welcome 🎉</h1>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>🎉 Happy Birthday! 🎂</h2>
+        <p>Wishing you lots of happiness and success ❤️</p>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
