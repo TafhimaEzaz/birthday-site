@@ -86,24 +86,56 @@ button {
     </div>
 </div>
 
-<!-- Piano Birthday Music -->
-<audio id="music" preload="auto" loop>
+<!-- Audio -->
+<audio id="music" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b6b1c.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 function closePopup() {
-    document.getElementById("popup").style.display = "none";
+    const popup = document.getElementById("popup");
+    const music = document.getElementById("music");
 
-    let music = document.getElementById("music");
+    popup.style.display = "none";
 
-    music.play().catch(() => {
-        // fallback if autoplay blocked
-        document.body.addEventListener("click", function playOnce() {
-            music.play();
-            document.body.removeEventListener("click", playOnce);
-        });
-    });
+    // Force play
+    music.currentTime = 0;
+
+    let playPromise = music.play();
+
+    if (playPromise !== undefined) {
+        playPromise
+            .then(() => {
+                console.log("🎹 Music started");
+            })
+            .catch(() => {
+                // fallback: create a big play button
+                showPlayButton();
+            });
+    }
+}
+
+// Fallback button if browser blocks audio
+function showPlayButton() {
+    const btn = document.createElement("button");
+    btn.innerText = "▶ Play Music 🎵";
+    btn.style.position = "fixed";
+    btn.style.top = "50%";
+    btn.style.left = "50%";
+    btn.style.transform = "translate(-50%, -50%)";
+    btn.style.padding = "15px 25px";
+    btn.style.fontSize = "18px";
+    btn.style.background = "#ff4081";
+    btn.style.color = "white";
+    btn.style.border = "none";
+    btn.style.borderRadius = "10px";
+
+    btn.onclick = function () {
+        document.getElementById("music").play();
+        btn.remove();
+    };
+
+    document.body.appendChild(btn);
 }
 </script>
 
