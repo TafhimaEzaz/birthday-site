@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #d9c2ff);
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px 25px;
+
+    background-color: white;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Heading */
+
+h1 {
+    color: #ff4f81;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #8e44ad;
+    margin-bottom: 20px;
+}
+
+/* Paragraph */
+
+.intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Button */
+
+button {
+    background-color: #ff4f81;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 15px 30px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e84370;
+    transform: scale(1.05);
+}
+
+/* Surprise message */
+
+.surprise {
+    display: none;
+
+    margin-top: 35px;
+    padding: 25px;
+
+    background-color: #fff0f5;
+
+    border-radius: 15px;
+
+    animation: appear 1s;
+}
+
+.surprise p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.special {
+    color: #ff4f81 !important;
+    font-size: 20px !important;
+    font-weight: bold;
+}
+
+/* Balloons */
+
+.balloon {
+    position: fixed;
+    font-size: 50px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.balloon1 {
+    left: 5%;
+    top: 20%;
+}
+
+.balloon2 {
+    right: 5%;
+    top: 25%;
+    animation-delay: 1s;
+}
+
+.balloon3 {
+    left: 15%;
+    bottom: 10%;
+    animation-delay: 2s;
+}
+
+.balloon4 {
+    right: 15%;
+    bottom: 15%;
+    animation-delay: 3s;
+}
+
+/* Footer */
+
+footer {
+    color: #555;
+    padding: 20px;
+}
+
+/* Animations */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    .balloon {
+        font-size: 35px;
+    }
+}
